@@ -1,0 +1,5 @@
+{
+  "ext.displayName": "DynoNode Guard — BFSG / WCAG 2.2 AA & PostgreSQL Lock Prüfer",
+  "ext.description": "Telemetriefreie <5ms HTML-Barrierefreiheits- (BFSG / EN 301 549) & PostgreSQL-Migrations-Prüfung.",
+  "cmd.scanDocument": "DynoNode: Aktuelle Datei auf BFSG / WCAG 2.2 AA & SQL-Locks prüfen"
+}
