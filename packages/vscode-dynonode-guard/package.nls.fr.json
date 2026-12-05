@@ -1,0 +1,5 @@
+{
+  "ext.displayName": "DynoNode Guard — Linter RGAA / WCAG 2.2 AA & Verrous PostgreSQL",
+  "ext.description": "Analyse locale <5ms sans télémétrie pour l’accessibilité HTML (RGAA / WCAG 2.2 AA) et les migrations PostgreSQL.",
+  "cmd.scanDocument": "DynoNode : Vérifier l’accessibilité WCAG 2.2 AA & les verrous SQL"
+}
