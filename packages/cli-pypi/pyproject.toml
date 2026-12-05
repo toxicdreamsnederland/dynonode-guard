@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dynonode-audit"
+version = "6.0.0"
+description = "Zero-dependency deterministic WCAG 2.2 AA HTML & PostgreSQL migration lock linter by DynoNode."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "DynoNode (Toxic Dreams)", email = "info@dynonode.com" }]
+keywords = ["wcag", "accessibility", "eaa", "bfsg", "postgresql", "migrations", "mcp"]
+
+[project.urls]
+Homepage = "https://www.dynonode.com"
+WCAGScanner = "https://wcag.dynonode.com"
+SQLPulse = "https://sqlpulse.dynonode.com"
+Repository = "https://github.com/toxicdreamsnederland/dynonode-guard"
+
+[project.scripts]
+dynonode-audit = "dynonode_audit.cli:main"
