@@ -1,0 +1,17 @@
+name: 'DynoNode SQLPulse Migration Lock Gate'
+description: 'Blocks PostgreSQL DDL migrations that acquire blocking table locks (missing CONCURRENTLY or lock_timeout).'
+author: 'DynoNode (Toxic Dreams)'
+branding:
+  icon: 'shield'
+  color: 'green'
+inputs:
+  migrations_dir:
+    description: 'Directory containing .sql migration files'
+    required: false
+    default: './migrations'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run SQLPulse Deterministic Lock Gate
+      shell: bash
+      run: node "${{ github.action_path }}/../../cli-npm-jsr/bin/cli.mjs" "${{ inputs.migrations_dir }}"
