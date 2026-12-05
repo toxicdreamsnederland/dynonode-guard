@@ -1,0 +1,17 @@
+name: 'DynoNode WCAG 2.2 AA & EAA Static-DOM Gate'
+description: 'Zero-telemetry deterministic WCAG 2.2 AA & EN 301 549 HTML accessibility gate for CI/CD.'
+author: 'DynoNode (Toxic Dreams)'
+branding:
+  icon: 'check-circle'
+  color: 'green'
+inputs:
+  path:
+    description: 'Directory or HTML file to scan'
+    required: false
+    default: '.'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run DynoNode Deterministic WCAG Gate
+      shell: bash
+      run: node "${{ github.action_path }}/../../cli-npm-jsr/bin/cli.mjs" "${{ inputs.path }}"
