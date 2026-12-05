@@ -1,0 +1,32 @@
+{
+  "schema": "https://www.w3.org/WAI/ER/tools/schema/v2",
+  "title": "DynoNode WCAG 2.2 AA & EN 301 549 Static-DOM Sentinel",
+  "vendor": "Toxic Dreams (d/b/a DynoNode)",
+  "homepage": "https://wcag.dynonode.com/",
+  "repository": "https://github.com/toxicdreamsnederland/dynonode-guard",
+  "releaseDate": "2026-12-05",
+  "guidelines": [
+    "WCAG 2.2",
+    "WCAG 2.1",
+    "EN 301 549 v4.1.1",
+    "Section 508"
+  ],
+  "languages": [
+    "en",
+    "nl",
+    "de",
+    "fr",
+    "es"
+  ],
+  "license": "Free Open-Source CLI (MIT) + Commercial Cloud Batch Scanner (€29 / US$35 capped at 50 URLs)",
+  "assists": [
+    "Generating reports of evaluation results",
+    "Providing step-by-step evaluation guidance",
+    "Displaying information within web pages"
+  ],
+  "automatedChecks": [
+    "Single web pages",
+    "Groups of web pages or web sites (capped at 50 URLs per batch)",
+    "Restricted or password protected pages via local CLI"
+  ]
+}
