@@ -1,0 +1,5 @@
+{
+  "ext.displayName": "DynoNode Guard — Auditor WCAG 2.2 AA y Bloqueos PostgreSQL",
+  "ext.description": "Análisis local <5ms sin telemetría de accesibilidad HTML (WCAG 2.2 AA / ADA) y migraciones PostgreSQL.",
+  "cmd.scanDocument": "DynoNode: Auditar archivo actual (WCAG 2.2 AA y bloqueos SQL)"
+}
