@@ -1,0 +1,35 @@
+{
+  "name": "dynonode-guard",
+  "displayName": "%ext.displayName%",
+  "description": "%ext.description%",
+  "version": "6.0.0",
+  "publisher": "dynonode",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Accessibility",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:sql",
+    "onLanguage:postgresql"
+  ],
+  "main": "./extension.js",
+  "homepage": "https://wcag.dynonode.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toxicdreamsnederland/dynonode-guard.git"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "dynonodeGuard.scanDocument",
+        "title": "%cmd.scanDocument%"
+      }
+    ]
+  }
+}
