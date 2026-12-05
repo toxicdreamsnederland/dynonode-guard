@@ -1,0 +1,5 @@
+{
+  "ext.displayName": "DynoNode Guard — WCAG 2.2 AA & PostgreSQL Lock Linter",
+  "ext.description": "Zero-telemetry <5ms HTML accessibility (WCAG 2.2 AA / EAA / ADA) & PostgreSQL migration lock diagnostics.",
+  "cmd.scanDocument": "DynoNode: Run WCAG 2.2 AA & SQL Lock Audit on Active File"
+}
