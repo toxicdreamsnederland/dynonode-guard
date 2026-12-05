@@ -1,0 +1,65 @@
+name: Ecosystem OIDC Trusted Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  verify-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Node CLI Deterministic Self-Test
+        run: node packages/cli-npm-jsr/bin/cli.mjs --selftest
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run Python CLI Deterministic Self-Test
+        run: python packages/cli-pypi/dynonode_audit/cli.py --selftest
+
+  publish-npm-and-jsr:
+    needs: verify-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - name: Publish @dynonode/audit to npm with SLSA Provenance
+        working-directory: packages/cli-npm-jsr
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish @dynonode/audit to JSR via OIDC
+        working-directory: packages/cli-npm-jsr
+        run: npx jsr publish
+
+  publish-pypi-oidc:
+    needs: verify-and-test
+    runs-on: ubuntu-latest
+    if: github.event_name == 'release'
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build && python -m build packages/cli-pypi
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: packages/cli-pypi/dist/
