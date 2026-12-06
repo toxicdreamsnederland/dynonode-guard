@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.toxicdreamsnederland/dynonode-guard",
+  "title": "DynoNode Guard Accessibility, AI-GEO & FinOps MCP",
+  "description": "CI/CD & AI agent guardrails for WCAG 2.2 AA accessibility, /llms.txt AI-GEO readiness, Schema.org JS",
+  "websiteUrl": "https://www.dynonode.com/tools/",
+  "repository": {
+    "url": "https://github.com/toxicdreamsnederland/dynonode-guard",
+    "source": "github"
+  },
+  "version": "6.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pay.dynonode.com/mcp"
+    }
+  ]
+}
