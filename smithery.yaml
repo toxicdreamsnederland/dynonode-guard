@@ -1,0 +1,9 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+runtime: "typescript"
+startCommand:
+  type: "http"
+  url: "https://pay.dynonode.com/mcp"
+  configSchema:
+    type: "object"
+    properties: {}
+    required: []
